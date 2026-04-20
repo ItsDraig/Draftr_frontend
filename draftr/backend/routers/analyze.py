@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from models.schemas import AnalyzeRequest, AnalyzeResponse, TeamResult, Verdict, BreakdownRow, CounterpickNote
+import db
 
 router = APIRouter()
 
@@ -22,6 +23,13 @@ def _load_json(filename: str) -> dict:
 # Loaded at startup; re-start server after running fetch_matrices.py.
 # Format: { "Aatrox": { "strong": [...], "weak": [...] }, ... }
 MATCHUP_DB: dict = _load_json("matchups.json")
+
+# Loaded at startup; re-start server after running fetch_winrates.py.
+# Format: { "Aatrox": { "top": 49.61 }, ... }
+WINRATE_DB: dict = db.load_latest_winrates()
+
+# Slot index → role key used in WINRATE_DB
+_SLOT_TO_ROLE = ["top", "jungle", "mid", "adc", "support"]
 
 
 # ── Static data ───────────────────────────────────────────────────────────────
@@ -94,24 +102,26 @@ def analyze_team(picks: list[str]) -> TeamResult:
 
     coherence = (top_count / 5) * 100
 
-    # --- Damage balance ---
-    phys = magic = 0
+    # --- Damage balance (threat-weighted) ---
+    # Each champion's contribution is proportional to their threat level so that
+    # low-threat utility picks (e.g. a healing support) don't artificially inflate
+    # their damage type's share of the profile.
+    phys = magic = 0.0
     for d in data:
-        if not d:
-            phys  += 1
-            magic += 1
+        t = float(d["threat"]) if d else 6.0   # unknown → average threat
+        if not d or d["dmg"] == "mixed":
+            phys  += t / 2
+            magic += t / 2
         elif d["dmg"] == "physical":
-            phys  += 2
-        elif d["dmg"] == "magic":
-            magic += 2
-        else:  # mixed
-            phys  += 1
-            magic += 1
+            phys  += t
+        else:  # magic
+            magic += t
 
-    total      = phys + magic
-    phys_pct   = round((phys  / total) * 100)
-    magic_pct  = 100 - phys_pct
-    balance_bonus = 10 if min(phys_pct, magic_pct) >= 25 else 0
+    total     = phys + magic
+    phys_pct  = round((phys / total) * 100)
+    magic_pct = 100 - phys_pct
+    # Continuous scale: 0 only at pure 100/0, caps at 10 once minority ≥ 20%
+    balance_bonus = min(round(min(phys_pct, magic_pct) / 2), 10)
 
     # --- Threat ---
     known = [d for d in data if d]
@@ -145,52 +155,39 @@ def analyze_team(picks: list[str]) -> TeamResult:
     )
 
 
-# ── Matrix scoring ────────────────────────────────────────────────────────────
+# ── Meta score ───────────────────────────────────────────────────────────────
 
-# Same-role lane matchup gets full weight; cross-role matchup gets partial weight
-# (counters are based on default role but still relevant in team fights / skirmishes).
-SAME_ROLE_WEIGHT  = 1.0
-CROSS_ROLE_WEIGHT = 0.35
-
-
-def matchup_score(my_picks: list[str | None], opp_picks: list[str | None]) -> float | None:
+def meta_score(picks: list[str | None]) -> float | None:
     """
-    Score 0–100 representing how favourable this team's matchups are against the opponent.
-    50 = neutral, >50 = more favourable, <50 = more unfavourable.
+    Average win rate of the team's picks, normalised to 0–100.
+    Uses the champion's slot index to look up their role-specific win rate;
+    falls back to any available role if the exact role isn't cached.
 
-    Slot index encodes role (0=TOP … 4=SUP).  Same-slot comparisons use full
-    weight; cross-slot comparisons use CROSS_ROLE_WEIGHT so off-role counters
-    still contribute but don't dominate the score.
-
-    Returns None when matchups.json is empty (fetch_matrices.py hasn't been run).
+    Normalisation: 46 % WR → 0,  50 % → 50,  54 %+ → 100.
+    Returns None when win rate data hasn't been fetched yet.
     """
-    if not MATCHUP_DB:
+    if not WINRATE_DB:
         return None
 
-    favorable = unfavorable = 0.0
-
-    for i, my in enumerate(my_picks):
-        if not my:
+    wrs: list[float] = []
+    for i, champ in enumerate(picks):
+        if not champ:
             continue
-        data   = MATCHUP_DB.get(my, {})
-        strong = set(data.get("strong", []))
-        weak   = set(data.get("weak",   []))
+        role_data = WINRATE_DB.get(champ, {})
+        if not role_data:
+            continue
+        role = _SLOT_TO_ROLE[i]
+        wr   = role_data.get(role) or next(iter(role_data.values()))
+        wrs.append(wr)
 
-        for j, opp in enumerate(opp_picks):
-            if not opp:
-                continue
-            weight = SAME_ROLE_WEIGHT if i == j else CROSS_ROLE_WEIGHT
-            if opp in strong:
-                favorable   += weight
-            elif opp in weak:
-                unfavorable += weight
-
-    total = favorable + unfavorable
-    if total == 0:
+    if not wrs:
         return None
 
-    return round((favorable / total) * 100, 1)
+    avg = sum(wrs) / len(wrs)
+    return round(max(0.0, min(100.0, (avg - 46) / 8 * 100)), 1)
 
+
+# ── Counterpick notes ─────────────────────────────────────────────────────────
 
 ROLE_LABELS = ["TOP", "JGL", "MID", "BOT", "SUP"]
 
@@ -233,23 +230,20 @@ async def analyze(req: AnalyzeRequest):
     blue_result = analyze_team([p for p in req.blue if p])
     red_result  = analyze_team([p for p in req.red  if p])
 
-    # ── Matchup rows (appended only when matchups.json has been populated) ────
-    blue_mu = matchup_score(req.blue, req.red)
-    red_mu  = matchup_score(req.red,  req.blue)
+    blue_meta = meta_score(req.blue)
+    red_meta  = meta_score(req.red)
 
-    blue_notes = get_counterpick_notes(req.blue, req.red)
-    red_notes  = get_counterpick_notes(req.red,  req.blue)
+    def extra_rows(m: float | None) -> list[BreakdownRow]:
+        return [BreakdownRow(label="Meta", value=round(m), max=100)] if m is not None else []
 
-    blue_updates: dict = {"counterpicks": blue_notes}
-    red_updates:  dict = {"counterpicks": red_notes}
-
-    if blue_mu is not None:
-        blue_updates["breakdown"] = blue_result.breakdown + [BreakdownRow(label="Matchups", value=round(blue_mu), max=100)]
-    if red_mu is not None:
-        red_updates["breakdown"]  = red_result.breakdown  + [BreakdownRow(label="Matchups", value=round(red_mu),  max=100)]
-
-    blue_result = blue_result.model_copy(update=blue_updates)
-    red_result  = red_result.model_copy(update=red_updates)
+    blue_result = blue_result.model_copy(update={
+        "breakdown":    blue_result.breakdown + extra_rows(blue_meta),
+        "counterpicks": get_counterpick_notes(req.blue, req.red),
+    })
+    red_result = red_result.model_copy(update={
+        "breakdown":    red_result.breakdown + extra_rows(red_meta),
+        "counterpicks": get_counterpick_notes(req.red, req.blue),
+    })
 
     delta   = abs(blue_result.score - red_result.score)
     favored = "blue" if blue_result.score >= red_result.score else "red"

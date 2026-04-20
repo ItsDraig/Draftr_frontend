@@ -142,7 +142,7 @@
         "Dive"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 5
     },
     "Brand": {
       "archetypes": [
@@ -156,7 +156,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 4
     },
     "Briar": {
       "archetypes": [
@@ -179,7 +179,7 @@
         "Pick"
       ],
       "dmg": "physical",
-      "threat": 9
+      "threat": 8
     },
     "Cassiopeia": {
       "archetypes": [
@@ -202,7 +202,7 @@
         "Poke"
       ],
       "dmg": "physical",
-      "threat": 7
+      "threat": 8
     },
     "Darius": {
       "archetypes": [
@@ -278,7 +278,7 @@
         "Split"
       ],
       "dmg": "physical",
-      "threat": 9
+      "threat": 7
     },
     "Fizz": {
       "archetypes": [
@@ -301,7 +301,7 @@
         "Split"
       ],
       "dmg": "physical",
-      "threat": 6
+      "threat": 7
     },
     "Gnar": {
       "archetypes": [
@@ -309,7 +309,7 @@
         "Poke"
       ],
       "dmg": "physical",
-      "threat": 8
+      "threat": 7
     },
     "Gragas": {
       "archetypes": [
@@ -348,7 +348,7 @@
         "Poke"
       ],
       "dmg": "magic",
-      "threat": 6
+      "threat": 7
     },
     "Hwei": {
       "archetypes": [
@@ -356,7 +356,7 @@
         "Teamfight"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 8
     },
     "Illaoi": {
       "archetypes": [
@@ -386,7 +386,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 6
+      "threat": 5
     },
     "JarvanIV": {
       "archetypes": [
@@ -433,7 +433,7 @@
         "Teamfight"
       ],
       "dmg": "physical",
-      "threat": 8
+      "threat": 7
     },
     "Kaisa": {
       "archetypes": [
@@ -457,7 +457,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 6
     },
     "Karthus": {
       "archetypes": [
@@ -488,8 +488,8 @@
         "Teamfight",
         "Split"
       ],
-      "dmg": "mixed",
-      "threat": 9
+      "dmg": "magic",
+      "threat": 8
     },
     "Kayn": {
       "archetypes": [
@@ -512,7 +512,7 @@
         "Pick"
       ],
       "dmg": "physical",
-      "threat": 9
+      "threat": 8
     },
     "Kindred": {
       "archetypes": [
@@ -559,7 +559,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 5
     },
     "Lillia": {
       "archetypes": [
@@ -590,7 +590,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 5
     },
     "Lux": {
       "archetypes": [
@@ -606,7 +606,7 @@
         "Dive"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 6
     },
     "Malzahar": {
       "archetypes": [
@@ -637,7 +637,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 6
+      "threat": 4
     },
     "MissFortune": {
       "archetypes": [
@@ -661,7 +661,7 @@
         "Teamfight"
       ],
       "dmg": "magic",
-      "threat": 9
+      "threat": 8
     },
     "Morgana": {
       "archetypes": [
@@ -810,7 +810,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 6
     },
     "Rammus": {
       "archetypes": [
@@ -834,7 +834,7 @@
         "Teamfight"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 5
     },
     "Renata": {
       "archetypes": [
@@ -842,7 +842,7 @@
         "Teamfight"
       ],
       "dmg": "mixed",
-      "threat": 7
+      "threat": 6
     },
     "Renekton": {
       "archetypes": [
@@ -966,7 +966,7 @@
         "Teamfight"
       ],
       "dmg": "physical",
-      "threat": 7
+      "threat": 8
     },
     "Skarner": {
       "archetypes": [
@@ -974,7 +974,7 @@
         "Dive"
       ],
       "dmg": "physical",
-      "threat": 8
+      "threat": 6
     },
     "Smolder": {
       "archetypes": [
@@ -982,7 +982,7 @@
         "Teamfight"
       ],
       "dmg": "mixed",
-      "threat": 7
+      "threat": 8
     },
     "Sona": {
       "archetypes": [
@@ -990,14 +990,14 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 6
     },
     "Soraka": {
       "archetypes": [
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 6
+      "threat": 5
     },
     "Swain": {
       "archetypes": [
@@ -1050,8 +1050,8 @@
         "Peel",
         "Teamfight"
       ],
-      "dmg": "magic",
-      "threat": 7
+      "dmg": "mixed",
+      "threat": 4
     },
     "Teemo": {
       "archetypes": [
@@ -1075,7 +1075,7 @@
         "Poke"
       ],
       "dmg": "magic",
-      "threat": 8
+      "threat": 7
     },
     "Tristana": {
       "archetypes": [
@@ -1224,7 +1224,7 @@
         "Poke"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 8
     },
     "XinZhao": {
       "archetypes": [
@@ -1261,7 +1261,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 6
+      "threat": 4
     },
     "Zac": {
       "archetypes": [
@@ -1298,7 +1298,7 @@
         "Peel"
       ],
       "dmg": "magic",
-      "threat": 7
+      "threat": 5
     },
     "Zoe": {
       "archetypes": [

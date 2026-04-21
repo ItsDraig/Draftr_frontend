@@ -58,7 +58,7 @@ export default function App() {
             onToast={msg => toastRef.current?.show(msg)}
           />
 
-          {analysis && <AnalysisPanel analysis={analysis} />}
+          {analysis && <AnalysisPanel analysis={analysis} onReset={reset} />}
         </div>
 
         {/* ── Side Panel ── */}

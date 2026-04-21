@@ -13,7 +13,7 @@ export default function Slot({ idx, team, champion, isActive, version, onActivat
   const filled = !!champion;
 
   let className = 'slot';
-  if (isActive) className += ' active' + (team === 'red' ? ' red-side' : '');
+  if (isActive && !filled) className += ' active' + (team === 'red' ? ' red-side' : '');
   if (filled)   className += ' filled';
 
   const iconUrl = champion && version

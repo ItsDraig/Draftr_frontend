@@ -1,1351 +1,1047 @@
 {
   "_meta": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "patch": "26.x",
     "totalChampions": 172,
     "schema": {
       "archetypes": "Array of strings. Valid values: Dive, Poke, Split, Teamfight, Peel, Pick",
       "dmg": "string. Valid values: physical, magic, mixed",
-      "threat": "integer 1-10. 6=low-threat utility, 9-10=highest-carry assassins/hyperscalers"
+      "threat": "integer 1-10. 6=low-threat utility, 9-10=highest-carry assassins/hyperscalers",
+      "cc": "integer 1-10. 1=no meaningful CC, 10=multiple hard CC abilities (e.g. Nautilus, Leona)"
     }
   },
   "champions": {
     "Aatrox": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 6
     },
     "Ahri": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Akali": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "magic",
-      "threat": 9
+      "threat": 9,
+      "cc": 1
     },
     "Akshan": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Alistar": {
-      "archetypes": [
-        "Dive",
-        "Peel"
-      ],
+      "archetypes": ["Dive", "Peel"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 9
     },
     "Ambessa": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Amumu": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 9
     },
     "Anivia": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 8
     },
     "Annie": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Aphelios": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 2
     },
     "Ashe": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "AurelionSol": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Aurora": {
-      "archetypes": [
-        "Pick",
-        "Poke"
-      ],
+      "archetypes": ["Pick", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Azir": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 9
+      "threat": 9,
+      "cc": 5
     },
     "Bard": {
-      "archetypes": [
-        "Pick",
-        "Peel"
-      ],
+      "archetypes": ["Pick", "Peel", "Split"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Belveth": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Blitzcrank": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 9
     },
     "Brand": {
-      "archetypes": [
-        "Teamfight"
-      ],
+      "archetypes": ["Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Braum": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 4
+      "threat": 4,
+      "cc": 8
     },
     "Briar": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Caitlyn": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Camille": {
-      "archetypes": [
-        "Split",
-        "Pick"
-      ],
+      "archetypes": ["Split", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Cassiopeia": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 6
     },
     "ChoGath": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Corki": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Darius": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Diana": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "DrMundo": {
-      "archetypes": [
-        "Split",
-        "Teamfight"
-      ],
+      "archetypes": ["Split", "Teamfight"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 2
     },
     "Draven": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 2
     },
     "Ekko": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Elise": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 6
     },
     "Evelynn": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "magic",
-      "threat": 9
+      "threat": 9,
+      "cc": 5
     },
     "Ezreal": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 2
     },
     "Fiddlesticks": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 7
     },
     "Fiora": {
-      "archetypes": [
-        "Split"
-      ],
+      "archetypes": ["Split"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 2
     },
     "Fizz": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Galio": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 8
     },
     "Garen": {
-      "archetypes": [
-        "Split"
-      ],
+      "archetypes": ["Split"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 3
     },
     "Gnar": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Gragas": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Graves": {
-      "archetypes": [
-        "Poke",
-        "Dive"
-      ],
+      "archetypes": ["Poke", "Dive"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Gwen": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Hecarim": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Heimerdinger": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 4
     },
     "Hwei": {
-      "archetypes": [
-        "Poke",
-        "Teamfight"
-      ],
+      "archetypes": ["Poke", "Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Illaoi": {
-      "archetypes": [
-        "Split",
-        "Teamfight"
-      ],
+      "archetypes": ["Split", "Teamfight"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 2
     },
     "Irelia": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 4
     },
     "Ivern": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 6
     },
     "Janna": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 8
     },
     "JarvanIV": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Jax": {
-      "archetypes": [
-        "Split",
-        "Dive"
-      ],
+      "archetypes": ["Split", "Dive"],
       "dmg": "mixed",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Jayce": {
-      "archetypes": [
-        "Poke",
-        "Split"
-      ],
+      "archetypes": ["Poke", "Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 3
     },
     "Jhin": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Jinx": {
-      "archetypes": [
-        "Teamfight"
-      ],
+      "archetypes": ["Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "KSante": {
-      "archetypes": [
-        "Peel",
-        "Teamfight"
-      ],
+      "archetypes": ["Peel", "Teamfight"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Kaisa": {
-      "archetypes": [
-        "Dive",
-        "Pick"
-      ],
+      "archetypes": ["Dive", "Pick"],
       "dmg": "mixed",
-      "threat": 9
+      "threat": 9,
+      "cc": 2
     },
     "Kalista": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Karma": {
-      "archetypes": [
-        "Poke",
-        "Peel"
-      ],
+      "archetypes": ["Poke", "Peel"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 6
     },
     "Karthus": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Kassadin": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "magic",
-      "threat": 9
+      "threat": 9,
+      "cc": 3
     },
     "Katarina": {
-      "archetypes": [
-        "Pick",
-        "Teamfight"
-      ],
+      "archetypes": ["Pick", "Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Kayle": {
-      "archetypes": [
-        "Teamfight",
-        "Split"
-      ],
+      "archetypes": ["Teamfight", "Split"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Kayn": {
-      "archetypes": [
-        "Dive",
-        "Pick"
-      ],
+      "archetypes": ["Dive", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Kennen": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 8
     },
     "Khazix": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Kindred": {
-      "archetypes": [
-        "Poke",
-        "Teamfight"
-      ],
+      "archetypes": ["Poke", "Teamfight"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 2
     },
     "Kled": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "KogMaw": {
-      "archetypes": [
-        "Poke",
-        "Teamfight"
-      ],
+      "archetypes": ["Poke", "Teamfight"],
       "dmg": "mixed",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Leblanc": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "magic",
-      "threat": 9
+      "threat": 9,
+      "cc": 5
     },
     "LeeSin": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Leona": {
-      "archetypes": [
-        "Dive",
-        "Peel"
-      ],
+      "archetypes": ["Dive", "Peel"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 10
     },
     "Lillia": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Lissandra": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 8
     },
     "Lucian": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Lulu": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 8
     },
     "Lux": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Malphite": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 7
     },
     "Malzahar": {
-      "archetypes": [
-        "Pick",
-        "Teamfight"
-      ],
+      "archetypes": ["Pick", "Teamfight"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 8
     },
     "Maokai": {
-      "archetypes": [
-        "Peel",
-        "Teamfight"
-      ],
+      "archetypes": ["Peel", "Teamfight"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 8
     },
     "MasterYi": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Milio": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 4
+      "threat": 4,
+      "cc": 4
     },
     "MissFortune": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 3
     },
     "MonkeyKing": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Mordekaiser": {
-      "archetypes": [
-        "Pick",
-        "Teamfight"
-      ],
+      "archetypes": ["Pick", "Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Morgana": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 9
     },
     "Naafiri": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Nami": {
-      "archetypes": [
-        "Peel",
-        "Poke"
-      ],
+      "archetypes": ["Peel", "Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 9
     },
     "Nasus": {
-      "archetypes": [
-        "Split"
-      ],
+      "archetypes": ["Split"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 5
     },
     "Nautilus": {
-      "archetypes": [
-        "Dive",
-        "Peel"
-      ],
+      "archetypes": ["Dive", "Peel"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 10
     },
     "Neeko": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Nidalee": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 1
     },
     "Nilah": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Nocturne": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Nunu": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Olaf": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Orianna": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 9
+      "threat": 9,
+      "cc": 6
     },
     "Ornn": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 9
     },
     "Pantheon": {
-      "archetypes": [
-        "Dive",
-        "Pick"
-      ],
+      "archetypes": ["Dive", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Poppy": {
-      "archetypes": [
-        "Peel",
-        "Dive"
-      ],
+      "archetypes": ["Peel", "Dive"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Pyke": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 7
     },
     "Qiyana": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Quinn": {
-      "archetypes": [
-        "Split",
-        "Pick"
-      ],
+      "archetypes": ["Split", "Pick"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 4
     },
     "Rakan": {
-      "archetypes": [
-        "Dive",
-        "Peel"
-      ],
+      "archetypes": ["Dive", "Peel"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 8
     },
     "Rammus": {
-      "archetypes": [
-        "Dive",
-        "Peel"
-      ],
+      "archetypes": ["Dive", "Peel"],
       "dmg": "physical",
-      "threat": 6
+      "threat": 6,
+      "cc": 7
     },
     "RekSai": {
-      "archetypes": [
-        "Dive",
-        "Pick"
-      ],
+      "archetypes": ["Dive", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Rell": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 6
     },
     "Renata": {
-      "archetypes": [
-        "Peel",
-        "Teamfight"
-      ],
+      "archetypes": ["Peel", "Teamfight"],
       "dmg": "mixed",
-      "threat": 6
+      "threat": 6,
+      "cc": 5
     },
     "Renekton": {
-      "archetypes": [
-        "Dive"
-      ],
+      "archetypes": ["Dive"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Rengar": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 1
     },
     "Riven": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 5
     },
     "Rumble": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 3
     },
     "Ryze": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 6
     },
     "Samira": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 1
     },
     "Sejuani": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 8
     },
     "Senna": {
-      "archetypes": [
-        "Poke",
-        "Peel"
-      ],
+      "archetypes": ["Poke", "Peel"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Seraphine": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Sett": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Shaco": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 3
     },
     "Shen": {
-      "archetypes": [
-        "Peel",
-        "Split"
-      ],
+      "archetypes": ["Peel", "Split"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Shyvana": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "mixed",
-      "threat": 7
+      "threat": 7,
+      "cc": 3
     },
     "Singed": {
-      "archetypes": [
-        "Split",
-        "Pick"
-      ],
+      "archetypes": ["Split", "Pick"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 5
     },
     "Sion": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Sivir": {
-      "archetypes": [
-        "Teamfight"
-      ],
+      "archetypes": ["Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Skarner": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "physical",
-      "threat": 6
+      "threat": 6,
+      "cc": 7
     },
     "Smolder": {
-      "archetypes": [
-        "Poke",
-        "Teamfight"
-      ],
+      "archetypes": ["Poke", "Teamfight"],
       "dmg": "mixed",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Sona": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 5
     },
     "Soraka": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 4
     },
     "Swain": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Sylas": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Syndra": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 6
     },
     "TahmKench": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 6
     },
     "Taliyah": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 5
     },
     "Talon": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Taric": {
-      "archetypes": [
-        "Peel",
-        "Teamfight"
-      ],
+      "archetypes": ["Peel", "Teamfight"],
       "dmg": "mixed",
-      "threat": 4
+      "threat": 4,
+      "cc": 5
     },
     "Teemo": {
-      "archetypes": [
-        "Split",
-        "Poke"
-      ],
+      "archetypes": ["Split", "Poke"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 3
     },
     "Thresh": {
-      "archetypes": [
-        "Peel",
-        "Pick"
-      ],
+      "archetypes": ["Peel", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 9
     },
     "TwistedFate": {
-      "archetypes": [
-        "Pick",
-        "Poke"
-      ],
+      "archetypes": ["Pick", "Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Tristana": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Trundle": {
-      "archetypes": [
-        "Split",
-        "Peel"
-      ],
+      "archetypes": ["Split", "Peel"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 3
     },
     "Tryndamere": {
-      "archetypes": [
-        "Split"
-      ],
+      "archetypes": ["Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 1
     },
     "Twitch": {
-      "archetypes": [
-        "Pick",
-        "Teamfight"
-      ],
+      "archetypes": ["Pick", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Udyr": {
-      "archetypes": [
-        "Dive",
-        "Split"
-      ],
+      "archetypes": ["Dive", "Split"],
       "dmg": "mixed",
-      "threat": 7
+      "threat": 7,
+      "cc": 4
     },
     "Urgot": {
-      "archetypes": [
-        "Teamfight",
-        "Split"
-      ],
+      "archetypes": ["Teamfight", "Split"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Varus": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 5
     },
     "Vayne": {
-      "archetypes": [
-        "Split",
-        "Dive"
-      ],
+      "archetypes": ["Split", "Dive"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 3
     },
     "Veigar": {
-      "archetypes": [
-        "Pick",
-        "Teamfight"
-      ],
+      "archetypes": ["Pick", "Teamfight"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 6
     },
     "VelKoz": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 5
     },
     "Vex": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Vi": {
-      "archetypes": [
-        "Dive",
-        "Pick"
-      ],
+      "archetypes": ["Dive", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 7
     },
     "Viego": {
-      "archetypes": [
-        "Pick",
-        "Dive"
-      ],
+      "archetypes": ["Pick", "Dive"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 2
     },
     "Viktor": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Vladimir": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Volibear": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "mixed",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     },
     "Warwick": {
-      "archetypes": [
-        "Dive",
-        "Pick"
-      ],
+      "archetypes": ["Dive", "Pick"],
       "dmg": "mixed",
-      "threat": 7
+      "threat": 7,
+      "cc": 6
     },
     "Xayah": {
-      "archetypes": [
-        "Teamfight",
-        "Peel"
-      ],
+      "archetypes": ["Teamfight", "Peel"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Xerath": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "XinZhao": {
-      "archetypes": [
-        "Dive"
-      ],
+      "archetypes": ["Dive"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 5
     },
     "Yasuo": {
-      "archetypes": [
-        "Teamfight",
-        "Dive"
-      ],
+      "archetypes": ["Teamfight", "Dive"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 3
     },
     "Yone": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "mixed",
-      "threat": 9
+      "threat": 9,
+      "cc": 5
     },
     "Yorick": {
-      "archetypes": [
-        "Split"
-      ],
+      "archetypes": ["Split"],
       "dmg": "physical",
-      "threat": 7
+      "threat": 7,
+      "cc": 2
     },
     "Yuumi": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 4
+      "threat": 4,
+      "cc": 4
     },
     "Zac": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 8
     },
     "Zed": {
-      "archetypes": [
-        "Pick"
-      ],
+      "archetypes": ["Pick"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 1
     },
     "Zeri": {
-      "archetypes": [
-        "Teamfight",
-        "Pick"
-      ],
+      "archetypes": ["Teamfight", "Pick"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Ziggs": {
-      "archetypes": [
-        "Poke"
-      ],
+      "archetypes": ["Poke"],
       "dmg": "magic",
-      "threat": 6
+      "threat": 6,
+      "cc": 3
     },
     "Zilean": {
-      "archetypes": [
-        "Peel"
-      ],
+      "archetypes": ["Peel"],
       "dmg": "magic",
-      "threat": 5
+      "threat": 5,
+      "cc": 7
     },
     "Zoe": {
-      "archetypes": [
-        "Poke",
-        "Pick"
-      ],
+      "archetypes": ["Poke", "Pick"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 6
     },
     "Zyra": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 7
+      "threat": 7,
+      "cc": 7
     },
     "Gangplank": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "physical",
-      "threat": 9
+      "threat": 9,
+      "cc": 3
     },
     "Mel": {
-      "archetypes": [
-        "Teamfight",
-        "Poke"
-      ],
+      "archetypes": ["Teamfight", "Poke"],
       "dmg": "magic",
-      "threat": 8
+      "threat": 8,
+      "cc": 4
     },
     "Yunara": {
-      "archetypes": [
-        "Teamfight"
-      ],
+      "archetypes": ["Teamfight"],
       "dmg": "mixed",
-      "threat": 8
+      "threat": 8,
+      "cc": 2
     },
     "Zaahen": {
-      "archetypes": [
-        "Dive",
-        "Teamfight"
-      ],
+      "archetypes": ["Dive", "Teamfight"],
       "dmg": "physical",
-      "threat": 8
+      "threat": 8,
+      "cc": 5
     }
   }
 }

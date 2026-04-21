@@ -121,15 +121,19 @@ def analyze_team(picks: list[str]) -> TeamResult:
     phys_pct  = round((phys / total) * 100)
     magic_pct = 100 - phys_pct
     # Continuous scale: 0 only at pure 100/0, caps at 10 once minority ≥ 20%
-    balance_bonus = min(round(min(phys_pct, magic_pct) / 2), 10)
+    balance_bonus = min(round(min(phys_pct, magic_pct) / 4), 10)
 
     # --- Threat ---
     known = [d for d in data if d]
     avg_threat   = sum(d["threat"] for d in known) / len(known) if known else 6.0
     threat_score = ((avg_threat - 1) / 9) * 100
 
+    # --- CC ---
+    total_cc = sum(d["cc"] for d in known if "cc" in d)
+    cc_score = min(total_cc / 40 * 10, 10.0)
+
     # --- Final score ---
-    raw   = (coherence * 0.50) + (threat_score * 0.35) + (balance_bonus * 0.15 * 10)
+    raw   = (coherence * 0.4) + (threat_score * 0.30) + (balance_bonus * 1.5) + (cc_score * 1.5)
     score = min(100.0, max(0.0, raw))
     grade = score_to_grade(score)
 
@@ -139,18 +143,37 @@ def analyze_team(picks: list[str]) -> TeamResult:
         "weaknesses": ["Unclear primary identity may hurt execution"],
     })
 
+    extra_strengths: list[str] = []
+    extra_weaknesses: list[str] = []
+
+    if threat_score >= 7:
+        extra_strengths.append("High damage and snowball potential.")
+    elif threat_score <= 5:
+        extra_weaknesses.append("Low damage threat, might struggle if behind.")
+
+    if cc_score >= 7:
+        extra_strengths.append("Strong crowd control presence across the draft")
+    elif cc_score <= 3:
+        extra_weaknesses.append("Low crowd control — vulnerable to mobile or tanky threats")
+
+    if balance_bonus >= 9:
+        extra_strengths.append("Hard to itemize against")
+    elif balance_bonus < 5:
+        extra_weaknesses.append("Easy to itemize against — one defensive item type shuts down most damage")
+
     return TeamResult(
         label      = top_arch,
         grade      = grade,
         score      = round(score, 1),
         phys_pct   = phys_pct,
         magic_pct  = magic_pct,
-        strengths  = sw["strengths"],
-        weaknesses = sw["weaknesses"],
+        strengths  = sw["strengths"] + extra_strengths,
+        weaknesses = sw["weaknesses"] + extra_weaknesses,
         breakdown  = [
             BreakdownRow(label="Coherence",   value=round(coherence),   max=100),
             BreakdownRow(label="Threat",       value=round(threat_score), max=100),
             BreakdownRow(label="Dmg Balance",  value=balance_bonus,      max=10),
+            BreakdownRow(label="CC",           value=round(cc_score),    max=10),
         ],
     )
 
@@ -236,13 +259,26 @@ async def analyze(req: AnalyzeRequest):
     def extra_rows(m: float | None) -> list[BreakdownRow]:
         return [BreakdownRow(label="Meta", value=round(m), max=100)] if m is not None else []
 
+    blue_notes = get_counterpick_notes(req.blue, req.red)
+    red_notes  = get_counterpick_notes(req.red,  req.blue)
+
+    blue_matchup_delta = sum(5 if n.favorable else -5 for n in blue_notes)
+    red_matchup_delta  = sum(5 if n.favorable else -5 for n in red_notes)
+
+    blue_adj_score = round(min(100.0, max(0.0, blue_result.score + blue_matchup_delta)), 1)
+    red_adj_score  = round(min(100.0, max(0.0, red_result.score  + red_matchup_delta)),  1)
+
     blue_result = blue_result.model_copy(update={
+        "score":        blue_adj_score,
+        "grade":        score_to_grade(blue_adj_score),
         "breakdown":    blue_result.breakdown + extra_rows(blue_meta),
-        "counterpicks": get_counterpick_notes(req.blue, req.red),
+        "counterpicks": blue_notes,
     })
     red_result = red_result.model_copy(update={
+        "score":        red_adj_score,
+        "grade":        score_to_grade(red_adj_score),
         "breakdown":    red_result.breakdown + extra_rows(red_meta),
-        "counterpicks": get_counterpick_notes(req.red, req.blue),
+        "counterpicks": red_notes,
     })
 
     delta   = abs(blue_result.score - red_result.score)

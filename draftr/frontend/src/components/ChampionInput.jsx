@@ -70,11 +70,10 @@ export default function ChampionInput({
     if (result?.error) onToast(result.error);
   }
 
-  const isRed      = activeSlot.team === 'red';
-  const pickNum    = 1; // display only — hook tracks real order
+  const isRed      = activeSlot?.team === 'red';
   const promptText = isDraftComplete
     ? 'DRAFT COMPLETE — ANALYSIS READY'
-    : `SELECT ${activeSlot.team.toUpperCase()} SIDE — PICK ${pickNum} OF 5`;
+    : `SELECT ${activeSlot?.team.toUpperCase()} SIDE — PICK 1 OF 5`;
 
   return (
     <div className="input-area">

@@ -14,7 +14,7 @@ export default function DraftBoard({ blue, red, activeSlot, version, onActivate,
               idx={i}
               team="blue"
               champion={champ}
-              isActive={activeSlot.team === 'blue' && activeSlot.idx === i}
+              isActive={activeSlot?.team === 'blue' && activeSlot?.idx === i}
               version={version}
               onActivate={onActivate}
               onRemove={onRemove}
@@ -36,7 +36,7 @@ export default function DraftBoard({ blue, red, activeSlot, version, onActivate,
               idx={i}
               team="red"
               champion={champ}
-              isActive={activeSlot.team === 'red' && activeSlot.idx === i}
+              isActive={activeSlot?.team === 'red' && activeSlot?.idx === i}
               version={version}
               onActivate={onActivate}
               onRemove={onRemove}

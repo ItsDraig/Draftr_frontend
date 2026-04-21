@@ -116,7 +116,7 @@ function TeamCard({ result, side }) {
   );
 }
 
-export default function AnalysisPanel({ analysis }) {
+export default function AnalysisPanel({ analysis, onReset }) {
   if (!analysis) return null;
   const { blue, red, verdict } = analysis;
   const favoredColor = verdict.favored === 'blue' ? 'var(--blue)' : 'var(--red)';
@@ -128,6 +128,9 @@ export default function AnalysisPanel({ analysis }) {
         <span className="analysis-vs-label">
           BLUE <span style={{ color: 'var(--dim)' }}>vs</span> RED
         </span>
+        {onReset && (
+          <button className="reset-btn" onClick={onReset}>↺ Reset Draft</button>
+        )}
       </div>
       <div className="analysis-grid">
         <TeamCard result={blue} side="blue" />

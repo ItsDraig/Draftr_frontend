@@ -1,1 +1,14 @@
-{}
+{
+  "Aatrox": {
+    "strongWith": [
+      "Varus",
+      "DrMundo",
+      "Teemo"
+    ],
+    "weak": [
+      "Kled",
+      "ChoGath",
+      "Singed"
+    ]
+  }
+}
